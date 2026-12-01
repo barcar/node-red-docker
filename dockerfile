@@ -1,6 +1,6 @@
 #ARG ARCH=arm64
-ARG NODE_VERSION=16
-ARG OS=bullseye
+ARG NODE_VERSION=24
+ARG OS=trixie
 
 FROM node:${NODE_VERSION}-${OS} AS base
 
