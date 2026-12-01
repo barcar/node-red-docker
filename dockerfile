@@ -56,7 +56,7 @@ RUN /bin/bash -c 'chmod 755 entrypoint.sh'
 FROM base AS build
 
 # Install Build tools
-RUN apt-get update && apt-get install -y build-essential python 
+RUN apt-get update && apt-get install -y build-essential python-is-python3
 RUN npm install --unsafe-perm --no-update-notifier --no-fund --omit=dev
 RUN npm uninstall node-red-node-gpio
 RUN npm ls --omit=dev
@@ -92,7 +92,7 @@ RUN ls -la node_modules
 
 # Chown, install devtools & Clean up
 RUN chown -R node-red:root /usr/src/node-red && \
-    apt-get update && apt-get install -y build-essential python-dev python3 && \
+    apt-get update && apt-get install -y build-essential python3-dev && \
     rm -r /tmp/*
 
 RUN npm config set cache /data/.npm --global
@@ -107,7 +107,7 @@ ENV NODE_RED_VERSION=$NODE_RED_VERSION \
     PATH=/usr/src/node-red/node_modules/.bin:${PATH} \
     FLOWS=flows.json
 
-# ENV NODE_RED_ENABLE_SAFE_MODE=true    # Uncomment to enable safe start mode (flows not running)
+# ENV NODE_RED_ENABLE_SAFE_MODE=true    # Uncomment to enable safe start mode
 ENV NODE_RED_ENABLE_PROJECTS=true
 
 # Expose the listening port of node-red
